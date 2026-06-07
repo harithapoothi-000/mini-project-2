@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Category Budgeter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffb6c1,#fff176);
+    padding:20px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#e91e63;
+    margin-bottom:20px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#ff69b4;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e91e63;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+table,th,td{
+    border:1px solid #ccc;
+}
+
+th{
+    background:#fff176;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+
+.summary{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:6px 10px;
+    border-radius:4px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Expense Category Budgeter</h1>
+
+<input type="number" id="budget" placeholder="Enter Budget Amount">
+
+<input type="number" id="amount" placeholder="Enter Expense Amount">
+
+<select id="category">
+    <option>Food</option>
+    <option>Travel</option>
+    <option>Shopping</option>
+    <option>Entertainment</option>
+    <option>Education</option>
+</select>
+
+<button onclick="addExpense()">Add Expense</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="expenseList"></tbody>
+</table>
+
+<div class="summary">
+    <p>Total Expenses: ₹<span id="total">0</span></p>
+    <p>Remaining Budget: ₹<span id="remaining">0</span></p>
+    <p>Expense Count: <span id="count">0</span></p>
+</div>
+
+</div>
+
+<script>
+
+let total = 0;
+let count = 0;
+
+function addExpense(){
+
+    let budget = parseInt(document.getElementById("budget").value) || 0;
+    let amount = parseInt(document.getElementById("amount").value);
+    let category = document.getElementById("category").value;
+
+    if(isNaN(amount) || amount <= 0){
+        alert("Please enter a valid expense amount");
+        return;
+    }
+
+    let row = document.createElement("tr");
+
+    row.innerHTML =
+    `<td>${category}</td>
+     <td>₹${amount}</td>
+     <td>
+        <button class="delete-btn" onclick="deleteExpense(this, ${amount})">
+            Delete
+        </button>
+     </td>`;
+
+    document.getElementById("expenseList").appendChild(row);
+
+    total += amount;
+    count++;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("count").innerText = count;
+    document.getElementById("remaining").innerText = budget - total;
+
+    if(budget > 0 && total > budget){
+        alert("Budget Limit Exceeded!");
+    }
+
+    document.getElementById("amount").value = "";
+}
+
+function deleteExpense(button, amount){
+
+    button.parentElement.parentElement.remove();
+
+    total -= amount;
+    count--;
+
+    let budget = parseInt(document.getElementById("budget").value) || 0;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("count").innerText = count;
+    document.getElementById("remaining").innerText = budget - total;
+}
+
+</script>
+
+</body>
+</html>
